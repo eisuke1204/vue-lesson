@@ -1,0 +1,275 @@
+@import './color.css';
+
+/* ===== Material Design 3 Tokens ===== */
+
+/* Shapes (corner radius) */
+:root {
+  --md-sys-shape-corner-none: 0px;
+  --md-sys-shape-corner-extra-small: 4px;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px; /* Card デフォルト */
+  --md-sys-shape-corner-large: 16px; /* Dialog / Sheet */
+  --md-sys-shape-corner-extra-large: 28px;
+}
+
+/* Elevations (shadow) — M3参考の質感 */
+:root {
+  --md-sys-elevation-0: none;
+  --md-sys-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.15);
+  --md-sys-elevation-2: 0 2px 6px rgba(0, 0, 0, 0.3), 0 2px 4px rgba(0, 0, 0, 0.15);
+  --md-sys-elevation-3: 0 4px 8px rgba(0, 0, 0, 0.3), 0 4px 6px rgba(0, 0, 0, 0.15);
+  --md-sys-elevation-4: 0 6px 10px rgba(0, 0, 0, 0.3), 0 8px 8px rgba(0, 0, 0, 0.15);
+  --md-sys-elevation-5: 0 8px 12px rgba(0, 0, 0, 0.3), 0 12px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* State layers (hover/press/focus の不透明度) */
+:root {
+  --md-sys-state-hover: 0.08;
+  --md-sys-state-focus: 0.12;
+  --md-sys-state-pressed: 0.12;
+  --md-sys-state-dragged: 0.16; /* 任意 */
+}
+
+/* Motion */
+:root {
+  --md-sys-motion-duration-short: 150ms;
+  --md-sys-motion-duration-medium: 200ms;
+  --md-sys-motion-easing: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Typography（最小セット） */
+:root {
+  --md-sys-typescale-title-medium-size: 16px;
+  --md-sys-typescale-title-medium-weight: 600;
+
+  --md-sys-typescale-body-medium-size: 14px;
+  --md-sys-typescale-body-medium-weight: 400;
+
+  --md-sys-typescale-label-large-size: 14px; /* ボタン */
+  --md-sys-typescale-label-large-weight: 600;
+}
+
+/* Global base */
+html,
+body,
+#app {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-on-background);
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    'Noto Sans',
+    sans-serif;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   MD3 Components
+   ========================================================= */
+
+/* === Card (MD3 elevated card) === */
+.md3-card,
+.base-card {
+  /* 互換: 既存の .base-card もMD3カード相当に */
+  position: relative;
+  display: block;
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  border-radius: var(--md-sys-shape-corner-medium);
+  box-shadow: var(--md-sys-elevation-1);
+  padding: 16px;
+  margin: 12px;
+  text-decoration: none;
+  transition:
+    box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing),
+    transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing);
+}
+
+/* state layer（hover/press） */
+.md3-card::after,
+.base-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor; /* ベース色は currentColor（= on-surface想定） */
+  opacity: 0;
+  pointer-events: none;
+}
+
+.md3-card.is-hover:hover,
+.base-card.is-hover:hover {
+  box-shadow: var(--md-sys-elevation-2);
+}
+.md3-card.is-hover:hover::after,
+.base-card.is-hover:hover::after {
+  opacity: var(--md-sys-state-hover);
+}
+
+/* 押下（必要なら mousedown/up で .is-pressing を付ける） */
+.md3-card.is-pressing:active::after,
+.base-card.is-pressing:active::after {
+  opacity: var(--md-sys-state-pressed);
+}
+
+/* クリック可能/無効（共通ユーティリティ） */
+.is-clickable {
+  cursor: pointer;
+}
+.is-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* 内部レイアウト（任意） */
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.icon {
+  display: flex;
+  align-items: center;
+}
+.header {
+  font-weight: var(--md-sys-typescale-title-medium-weight);
+  font-size: var(--md-sys-typescale-title-medium-size);
+  color: var(--color-on-surface);
+}
+.body {
+  margin-top: 4px;
+  font-size: var(--md-sys-typescale-body-medium-size);
+  font-weight: var(--md-sys-typescale-body-medium-weight);
+}
+.footer {
+  margin-top: 8px;
+  opacity: 0.7;
+  font-size: 0.9rem;
+  color: var(--color-on-surface-variant);
+}
+
+/* 旧hover影 (必要なら残す) */
+.is-hover:is(:hover) {
+  transform: translateY(-2px);
+  box-shadow: 2px 6px 12px rgba(0, 0, 0, 0.18);
+}
+
+/* === Buttons (MD3) === */
+
+/* ベース */
+.md3-button {
+  --_container-color: var(--color-primary);
+  --_on-color: var(--color-on-primary);
+  --_state-color: var(--color-on-primary);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 10px 16px;
+  min-height: 40px;
+  border-radius: var(--md-sys-shape-corner-small);
+  border: none;
+  background: var(--_container-color);
+  color: var(--_on-color);
+
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+
+  box-shadow: var(--md-sys-elevation-1);
+  transition:
+    background var(--md-sys-motion-duration-short) var(--md-sys-motion-easing),
+    box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing),
+    color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing);
+  cursor: pointer;
+}
+
+/* state layer */
+.md3-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--_state-color);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--md-sys-motion-duration-short) var(--md-sys-motion-easing);
+}
+.md3-button:hover {
+  box-shadow: var(--md-sys-elevation-2);
+}
+.md3-button:hover::after {
+  opacity: var(--md-sys-state-hover);
+}
+.md3-button:active::after {
+  opacity: var(--md-sys-state-pressed);
+}
+
+/* 無効 */
+.md3-button:disabled,
+.md3-button.is-disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  box-shadow: var(--md-sys-elevation-0);
+}
+
+/* Variants */
+.md3-button--filled {
+  /* 既定のまま（primary）*/
+}
+
+.md3-button--tonal {
+  --_container-color: var(--color-secondary-container);
+  --_on-color: var(--color-on-secondary-container);
+  --_state-color: var(--color-on-secondary-container);
+  box-shadow: var(--md-sys-elevation-0);
+}
+
+.md3-button--outlined {
+  --_container-color: transparent;
+  --_on-color: var(--color-primary);
+  --_state-color: var(--color-primary);
+  border: 1px solid var(--color-outline);
+  box-shadow: var(--md-sys-elevation-0);
+}
+
+.md3-button--text {
+  --_container-color: transparent;
+  --_on-color: var(--color-primary);
+  --_state-color: var(--color-primary);
+  box-shadow: var(--md-sys-elevation-0);
+  padding: 10px 12px;
+}
+
+/* 互換: 既存の .button-content を Filled 相当に */
+.button-content {
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  text-align: center;
+  padding: 12px;
+  border-radius: var(--md-sys-shape-corner-small);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  transition:
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing),
+    color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing);
+}
+.button-content:hover:not(.disabled) {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+.disabled {
+  background-color: var(--color-surface-variant);
+  color: var(--color-on-surface-variant);
+  cursor: not-allowed;
+}

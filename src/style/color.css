@@ -1,0 +1,72 @@
+/* ==== ColorRef → CSS Variables ==== */
+/* Light theme */
+:root {
+  /* Primary */
+  --color-primary: #192952; /* primary40 */
+  --color-on-primary: #ffffff; /* primary100 */
+  --color-primary-container: #385bba; /* primary90 */
+  --color-on-primary-container: #0e172e; /* primary10 */
+
+  /* Secondary */
+  --color-secondary: #4858a9; /* secondary40 */
+  --color-on-secondary: #ffffff; /* secondary100 */
+  --color-secondary-container: #dee1ff; /* secondary90 */
+  --color-on-secondary-container: #001159; /* secondary10 */
+
+  /* Tertiary */
+  --color-tertiary: #da1088; /* tertiary40 */
+  --color-on-tertiary: #ffffff; /* tertiary100 */
+  --color-tertiary-container: #f89bd3; /* tertiary90 */
+  --color-on-tertiary-container: #9a0b60; /* tertiary10 */
+
+  /* Background / Surface / Neutral */
+  --color-background: #f5f5f5; /* neutral99 */
+  --color-on-background: #3d3d3d; /* neutral10 */
+  --color-surface: #f5f5f5; /* neutral99 */
+  --color-on-surface: #3d3d3d; /* neutral10 */
+  --color-surface-variant: #e7e0ec; /* neutralVariant90 */
+  --color-on-surface-variant: #49454f; /* neutralVariant30 */
+  --color-outline: #79747e; /* neutralVariant50 */
+
+  /* Error */
+  --color-error: #b3261e; /* error40 */
+  --color-on-error: #ffffff; /* error100 */
+  --color-error-container: #f9dedc; /* error90 */
+  --color-on-error-container: #410e0b; /* error10 */
+}
+
+/* Dark theme (html[data-theme="dark"]) */
+:root[data-theme='dark'] {
+  /* Primary */
+  --color-primary: #304e9f; /* primary80 */
+  --color-on-primary: #111c38; /* primary20 */
+  --color-primary-container: #152244; /* primary30 */
+  --color-on-primary-container: #385bba; /* primary90 */
+
+  /* Secondary */
+  --color-secondary: #bac3ff; /* secondary80 */
+  --color-on-secondary: #152778; /* secondary20 */
+  --color-secondary-container: #2f4090; /* secondary30 */
+  --color-on-secondary-container: #dee1ff; /* secondary90 */
+
+  /* Tertiary */
+  --color-tertiary: #f576c2; /* tertiary80 */
+  --color-on-tertiary: #ad0c6c; /* tertiary20 */
+  --color-tertiary-container: #c20e79; /* tertiary30 */
+  --color-on-tertiary-container: #f89bd3; /* tertiary90 */
+
+  /* Background / Surface / Neutral */
+  --color-background: #3d3d3d; /* neutral10 -> ダークでは下地を暗く */
+  --color-on-background: #e6e6e6; /* neutral90 近似（#BDBDBDを明るめに補正）*/
+  --color-surface: #3d3d3d; /* neutral10 */
+  --color-on-surface: #e6e6e6; /* neutral90 近似 */
+  --color-surface-variant: #49454f; /* neutralVariant30 */
+  --color-on-surface-variant: #cac4d0; /* neutralVariant80 */
+  --color-outline: #938f99; /* neutralVariant60 */
+
+  /* Error */
+  --color-error: #f2b8b5; /* error80 */
+  --color-on-error: #601410; /* error20 */
+  --color-error-container: #8c1d18; /* error30 */
+  --color-on-error-container: #f9dedc; /* error90 */
+}
